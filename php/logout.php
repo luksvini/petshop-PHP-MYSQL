@@ -1,11 +1,12 @@
 <?php
 
-
 session_start();
 
 // Encerra a sessão
+$_SESSION = [];
 session_destroy();
 
-// Redireciona de volta para a mesma página
-header("Location: " . $_SERVER['HTTP_REFERER']);
+// Volta para a página anterior (se o navegador informou) ou para a Home
+$destino = $_SERVER['HTTP_REFERER'] ?? '../index.php';
+header("Location: " . $destino);
 exit;
