@@ -54,7 +54,7 @@ $paginas = [
 <nav>
     <?php
     if($sessaoAtiva){ 
-    echo $nomeUser;
+    echo htmlspecialchars($nomeUser, ENT_QUOTES, 'UTF-8');
     } else{
       echo "Visitante";
     }

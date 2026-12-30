@@ -50,7 +50,7 @@ $paginas = [
 
         <?php
         if($sessaoAtiva){ 
-        echo $nomeUser;
+        echo htmlspecialchars($nomeUser, ENT_QUOTES, 'UTF-8');
         } else{
           echo "Visitante";
         }
@@ -79,7 +79,7 @@ $paginas = [
 <?php if(isset($_SESSION['idUser']) && !empty($_SESSION['idUser'])){
 ?>
 
-    <h2><?php echo $nomeUser; ?>!</h2>
+    <h2><?php echo htmlspecialchars($nomeUser, ENT_QUOTES, 'UTF-8'); ?>!</h2>
     <?php
     echo '<button type="submit" value="Sair"> <a href="./php/logout.php">Sair?</a </button>';
 } else{

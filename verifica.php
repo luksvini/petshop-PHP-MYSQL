@@ -12,7 +12,7 @@ $user = new Usuario();
 
 $listLogged = $user->logged($_SESSION['idUser']);
 
-$nomeUser = $listLogged['nome'];
+$nomeUser = $listLogged['nome'] ?? 'Visitante';
 
 
 }
